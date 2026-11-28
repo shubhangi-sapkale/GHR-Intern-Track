@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Company Dashboard - GHR Intern-Track</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+</head>
+
+<body>
+
+    <header>
+
+        <h1>
+            <span>GHR</span> Intern-Track
+        </h1>
+
+        <div>
+            🏢 <strong>Company</strong>
+
+            <button id="logoutBtn">
+                Logout
+            </button>
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <p class="section-label">
+            COMPANY PORTAL
+        </p>
+
+        <h2>
+            Welcome to your Dashboard 👋
+        </h2>
+
+        <p>
+            Manage your company profile and internship
+            opportunities from one place.
+        </p>
+
+
+        <div class="dashboard-grid">
+
+            <!-- COMPANY PROFILE -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    🏢
+                </div>
+
+                <h3>
+                    Company Profile
+                </h3>
+
+                <p>
+                    View and manage your company information.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="window.location.href='company-profile.html'"
+                >
+                    Manage Profile
+                </button>
+
+            </div>
+
+
+            <!-- POST INTERNSHIP -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    📢
+                </div>
+
+                <h3>
+                    Post Internship
+                </h3>
+
+                <p>
+                    Create and publish new internship
+                    opportunities.
+                </p>
+
+                <button
+                    onclick="window.location.href='post-internship.html'"
+                >
+                    Post Internship
+                </button>
+
+            </div>
+
+
+            <!-- MY INTERNSHIPS -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    📋
+                </div>
+
+                <h3>
+                    My Internships
+                </h3>
+
+                <p>
+                    View and manage internships posted
+                    by your company.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="window.location.href='company-internships.html'"
+                >
+                    View Internships
+                </button>
+
+            </div>
+
+
+            <!-- APPLICATIONS -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    👥
+                </div>
+
+                <h3>
+                    Applications
+                </h3>
+
+                <p>
+                    View applications received from students.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="window.location.href='company-applications.html'"
+                >
+                    View Applications
+                </button>
+
+            </div>
+
+
+            <!-- CERTIFICATES -->
+
+            <div class="dashboard-card">
+
+                <div class="card-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    Certificate Verification
+                </h3>
+
+                <p>
+                    Upload original certificates and confirm TNP-verified certificates.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="window.location.href='company-certificates.html'"
+                >
+                    Manage Certificates
+                </button>
+
+            </div>
+            <section class="dashboard-section">
+                <h2>My Interns</h2>
+
+                <div id="companyInternsList">
+                    <div class="empty-state">
+                        Loading interns...
+                    </div>
+                </div>
+            </section>
+        </div>
+        <!-- =========================================================
+            COMPANY - MANAGE INTERN MODAL
+        ========================================================= -->
+
+        <div
+            id="companyInternModal"
+            style="
+                display:none;
+                position:fixed;
+                inset:0;
+                width:100vw;
+                height:100vh;
+                box-sizing:border-box;
+                background:rgba(0,0,0,0.55);
+                z-index:9999;
+                align-items:center;
+                justify-content:center;
+                padding:20px;
+            "
+        >
+            <div
+                style="
+                    background:white;
+                    width:min(900px, 95vw);
+                    max-width:900px;
+                    max-height:90vh;
+                    overflow-y:auto;
+                    overflow-x:hidden;
+                    box-sizing:border-box;
+                    border-radius:16px;
+                    padding:25px;
+                "
+            >
+
+                <div
+                    style="
+                        display:flex;
+                        justify-content:space-between;
+                        align-items:center;
+                        gap:15px;
+                    "
+                >
+
+                    <div>
+                        <h2 id="companyInternModalTitle">
+                            Manage Intern
+                        </h2>
+
+                        <p id="companyInternModalSubtitle"></p>
+                    </div>
+
+                    <button
+                        type="button"
+                        onclick="closeCompanyIntern()"
+                    >
+                        ✕
+                    </button>
+
+                </div>
+
+                <hr>
+
+                <!-- =====================================================
+                    ATTENDANCE
+                ====================================================== -->
+
+                <h3>📅 Daily Attendance</h3>
+
+                <form id="companyAttendanceForm">
+
+                    <input
+                        type="date"
+                        id="companyAttendanceDate"
+                        required
+                    >
+
+                    <select
+                        id="companyAttendanceStatus"
+                        required
+                    >
+                        <option value="PRESENT">Present</option>
+                        <option value="ABSENT">Absent</option>
+                        <option value="LEAVE">Leave</option>
+                    </select>
+
+                    <textarea
+                        id="companyAttendanceRemarks"
+                        placeholder="Optional remarks"
+                    ></textarea>
+
+                    <button type="submit">
+                        Save Attendance
+                    </button>
+
+                </form>
+
+                <div id="companyAttendanceList"></div>
+
+                <hr>
+
+                <!-- =====================================================
+                    TASK ASSIGNMENT
+                ====================================================== -->
+
+                <h3>📝 Assign Daily Task</h3>
+
+                <form id="companyTaskForm">
+
+                    <label>Task Title</label>
+
+                    <input
+                        type="text"
+                        id="companyTaskTitle"
+                        placeholder="Enter task title"
+                        required
+                    >
+
+                    <label>Description</label>
+
+                    <textarea
+                        id="companyTaskDescription"
+                        placeholder="Describe the task"
+                        required
+                    ></textarea>
+
+                    <label>Task Date</label>
+
+                    <input
+                        type="date"
+                        id="companyTaskDate"
+                    >
+
+                    <label>Due Date</label>
+
+                    <input
+                        type="date"
+                        id="companyTaskDueDate"
+                    >
+
+                    <button type="submit">
+                        Assign Task
+                    </button>
+
+                </form>
+
+                <div id="companyTaskList"></div>
+
+            </div>
+            <hr>
+
+<hr>
+
+<!-- =====================================================
+    COMPANY FEEDBACK
+====================================================== -->
+
+<h3>⭐ Student Feedback</h3>
+
+<form id="companyFeedbackForm">
+
+    <label>Rating</label>
+
+    <select id="companyFeedbackRating" required>
+        <option value="">Select Rating</option>
+        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+        <option value="4">⭐⭐⭐⭐ Very Good</option>
+        <option value="3">⭐⭐⭐ Good</option>
+        <option value="2">⭐⭐ Needs Improvement</option>
+        <option value="1">⭐ Poor</option>
+    </select>
+
+    <label>Feedback</label>
+
+    <textarea
+        id="companyFeedbackComments"
+        placeholder="Enter feedback about student's performance"
+        required
+    ></textarea>
+
+    <button type="submit">
+        Save Feedback
+    </button>
+
+</form>
+
+<div id="companyFeedbackList"></div>
+
+
+<hr>
+
+<hr>
+
+<!-- =====================================================
+     INTERNSHIP COMPLETION
+====================================================== -->
+
+<h3>🏁 Internship Completion</h3>
+
+<form id="companyCompletionForm">
+
+    <label>Completion Status</label>
+
+    <select
+        id="companyCompletionStatus"
+        required
+    >
+        <option value="PENDING">
+            Pending
+        </option>
+
+        <option value="COMPLETED">
+            Completed
+        </option>
+
+        <option value="NOT_COMPLETED">
+            Not Completed
+        </option>
+    </select>
+
+
+    <label>Completion Date</label>
+
+    <input
+        type="date"
+        id="companyCompletionDate"
+    >
+
+
+    <label>Company Remarks</label>
+
+    <textarea
+        id="companyCompletionRemarks"
+        placeholder="Enter company remarks"
+    ></textarea>
+
+
+    <button type="submit">
+        Save Completion
+    </button>
+
+</form>
+
+
+<div id="companyCompletionResult"></div>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

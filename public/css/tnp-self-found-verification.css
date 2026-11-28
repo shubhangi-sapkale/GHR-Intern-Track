@@ -1,0 +1,396 @@
+/* ==========================================
+   GHR INTERN-TRACK
+   TNP SELF FOUND VERIFICATION
+   ========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body.tnp-self-found-page {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.tnp-self-found-page header {
+    min-height: 72px;
+    padding: 0 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(135deg,
+            #123b6d,
+            #1769aa);
+
+    color: white;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.tnp-self-found-page header h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.tnp-self-found-page header h1 span {
+    color: #90caf9;
+}
+
+.tnp-self-found-page header div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.tnp-self-found-page header strong {
+    font-size: 16px;
+}
+
+/* Logout */
+
+#logoutBtn {
+    margin-left: 12px;
+
+    padding: 9px 18px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: white;
+    color: #123b6d;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+#logoutBtn:hover {
+    background: #e3f2fd;
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   MAIN
+   ========================================== */
+
+.tnp-self-found-page main {
+    width: 92%;
+    max-width: 1150px;
+
+    margin: 35px auto 60px;
+}
+
+/* ==========================================
+   PAGE TITLE
+   ========================================== */
+
+.tnp-self-found-page .section-label {
+    margin: 0 0 8px;
+
+    color: #2563eb;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+}
+
+.tnp-self-found-page main>h2 {
+    margin: 0 0 8px;
+
+    color: #123b6d;
+
+    font-size: 30px;
+}
+
+.tnp-self-found-page main>p:not(.section-label) {
+    margin: 0 0 28px;
+
+    color: #6b7280;
+
+    font-size: 15px;
+}
+
+/* ==========================================
+   INTERNSHIP CARD
+   ========================================== */
+
+.tnp-self-found-page .dashboard-section {
+    background: white;
+
+    margin-bottom: 25px;
+    padding: 28px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.07);
+
+    transition: 0.2s ease;
+}
+
+.tnp-self-found-page .dashboard-section:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.11);
+}
+
+/* ==========================================
+   INTERNSHIP TITLE
+   ========================================== */
+
+.tnp-self-found-page .dashboard-section h2 {
+    margin: 0 0 22px;
+
+    padding-bottom: 15px;
+
+    color: #0d47a1;
+
+    font-size: 23px;
+
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* ==========================================
+   DETAILS
+   ========================================== */
+
+.tnp-self-found-page .dashboard-section p {
+    margin: 10px 0;
+
+    line-height: 1.55;
+
+    color: #374151;
+
+    font-size: 15px;
+}
+
+.tnp-self-found-page .dashboard-section p strong {
+    color: #111827;
+}
+
+/* Student */
+
+.tnp-self-found-page .dashboard-section p:first-of-type {
+    background: #f8fafc;
+
+    padding: 12px 15px;
+
+    border-left: 4px solid #1976d2;
+
+    border-radius: 7px;
+}
+
+/* ==========================================
+   DESCRIPTION
+   ========================================== */
+
+.tnp-self-found-page .dashboard-section p:nth-of-type(7) {
+    margin-top: 22px;
+
+    padding: 17px;
+
+    background: #f8fafc;
+
+    border-radius: 9px;
+
+    border: 1px solid #e5e7eb;
+
+    color: #374151;
+
+    line-height: 1.7;
+}
+
+/* ==========================================
+   DOCUMENT LINKS
+   ========================================== */
+
+.tnp-self-found-page .dashboard-section a {
+    display: inline-block;
+
+    margin: 14px 10px 8px 0;
+
+    padding: 10px 16px;
+
+    background: #e3f2fd;
+
+    color: #0d47a1;
+
+    text-decoration: none;
+
+    border: 1px solid #bbdefb;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    transition: 0.2s ease;
+}
+
+.tnp-self-found-page .dashboard-section a:hover {
+    background: #bbdefb;
+
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   BUTTON CONTAINER
+   ========================================== */
+
+.tnp-self-found-page .dashboard-section>div:last-child {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 22px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+/* ==========================================
+   VERIFY BUTTON
+   ========================================== */
+
+.tnp-self-found-page button.verify {
+    padding: 11px 23px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #198754;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.tnp-self-found-page button.verify:hover {
+    background: #157347;
+
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   REJECT BUTTON
+   ========================================== */
+
+.tnp-self-found-page button.reject {
+    padding: 11px 23px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #dc3545;
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.tnp-self-found-page button.reject:hover {
+    background: #bb2d3b;
+
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+
+.tnp-self-found-page .empty-state {
+    background: white;
+
+    padding: 55px 30px;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.tnp-self-found-page .empty-state h2 {
+    margin: 0 0 10px;
+
+    color: #123b6d;
+}
+
+.tnp-self-found-page .empty-state p {
+    color: #6b7280;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .tnp-self-found-page header {
+        padding: 15px 20px;
+
+        flex-direction: column;
+
+        gap: 12px;
+    }
+
+    .tnp-self-found-page header h1 {
+        font-size: 23px;
+    }
+
+    .tnp-self-found-page main {
+        width: 94%;
+
+        margin-top: 25px;
+    }
+
+    .tnp-self-found-page main>h2 {
+        font-size: 24px;
+    }
+
+    .tnp-self-found-page .dashboard-section {
+        padding: 20px;
+    }
+
+    .tnp-self-found-page .dashboard-section h2 {
+        font-size: 20px;
+    }
+
+    .tnp-self-found-page .dashboard-section>div:last-child {
+        flex-direction: column;
+    }
+
+    .tnp-self-found-page button.verify,
+    .tnp-self-found-page button.reject {
+        width: 100%;
+    }
+}

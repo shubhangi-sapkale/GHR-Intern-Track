@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard | GHR Intern-Track</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body{background:#f8fafc}
+        .faculty-dash{min-height:100vh}
+        .faculty-nav{height:72px;padding:0 45px;display:flex;align-items:center;justify-content:space-between;
+            background:#fff;border-bottom:1px solid #e2e8f0}
+        .faculty-brand{font-size:25px;font-weight:800;color:#2563eb}.faculty-brand span{color:#0f172a}
+        .faculty-user{display:flex;align-items:center;gap:16px;font-weight:700;color:#334155}
+        .faculty-user button{border:0;background:#2563eb;color:#fff;padding:9px 18px;border-radius:7px;cursor:pointer}
+        .faculty-main{padding:42px 45px;max-width:1400px;margin:auto}
+        .welcome h1{margin:0 0 8px;color:#0f172a}.welcome p{margin:0;color:#64748b}
+        .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:28px 0}
+        .stat{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(15,23,42,.05)}
+        .stat span{display:block;color:#64748b;font-size:14px;margin-bottom:8px}.stat strong{font-size:30px;color:#2563eb}
+        .panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:25px;margin-bottom:24px}
+        .panel h2{margin:0 0 18px;color:#0f172a}
+        .internship-grid,.student-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+        .item{border:1px solid #e2e8f0;border-radius:12px;padding:20px;background:#fbfdff}
+        .item h3{margin:0 0 10px;color:#1e293b}.item p{margin:6px 0;color:#64748b}
+        .student-card{border:1px solid #dbe4ef;border-radius:12px;padding:20px;background:#fff}
+        .student-card h3{margin:0 0 5px;color:#0f172a}.student-card .muted{color:#64748b;font-size:14px}
+        .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+        .metric{background:#f1f5f9;border-radius:8px;padding:10px;text-align:center}.metric small{display:block;color:#64748b}.metric strong{color:#2563eb}
+        .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+        .actions button{border:0;border-radius:7px;padding:9px 12px;background:#2563eb;color:#fff;cursor:pointer;font-weight:600}
+        .actions button.secondary{background:#eaf0ff;color:#1d4ed8}
+        .empty{padding:22px;border:1px dashed #cbd5e1;border-radius:10px;color:#64748b}
+        .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);align-items:center;justify-content:center;padding:20px;z-index:2000}
+        .modal{
+            width:min(560px,100%);
+            max-height:90vh;
+            overflow-y:auto;
+            box-sizing:border-box;
+            background:#fff;
+            border-radius:14px;
+            padding:25px;
+            box-shadow:0 20px 50px rgba(0,0,0,.2);
+        }
+        .modal h2{margin-top:0}.modal label{display:block;font-weight:700;color:#334155;margin:12px 0 6px}
+        .modal input,.modal select,.modal textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid #cbd5e1;border-radius:8px}
+        .modal textarea{min-height:90px;resize:vertical}.modal-actions{display:flex;gap:10px;margin-top:18px;padding-top:10px;border-top:1px solid #e2e8f0;}
+        .modal-actions button{flex:1;border:0;padding:11px;border-radius:8px;cursor:pointer;font-weight:700}
+        @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.internship-grid,.student-grid{grid-template-columns:1fr}}
+        @media(max-width:600px){.faculty-nav{padding:0 20px}.faculty-user span{display:none}.faculty-main{padding:30px 20px}.stats{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+<div class="faculty-dash">
+    <nav class="faculty-nav">
+        <div class="faculty-brand">GHR <span>Intern-Track</span></div>
+        <div class="faculty-user">
+            <span id="facultyName">Faculty</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </nav>
+
+    <main class="faculty-main">
+        <section class="welcome">
+            <p class="section-label">FACULTY PORTAL</p>
+            <h1>Faculty Internship Tracking Dashboard</h1>
+            <p>Track assigned students, daily attendance, tasks, progress, feedback and completion.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat"><span>Assigned Internships</span><strong id="facultyTotalInternships">0</strong></div>
+            <div class="stat"><span>Ongoing Internships</span><strong id="facultyActiveInternships">0</strong></div>
+            <div class="stat"><span>Students</span><strong id="facultyTotalStudents">0</strong></div>
+            <div class="stat"><span>Pending Tasks</span><strong id="facultyPendingTasks">0</strong></div>
+        </section>
+
+        <section class="panel">
+            <h2>My Assigned Internships</h2>
+            <div id="facultyInternships" class="internship-grid">
+                <div class="empty">Loading internships...</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Students Under My Supervision</h2>
+            <div id="facultyStudents" class="student-grid">
+                <div class="empty">Loading students...</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="facultyModalBackdrop" class="modal-backdrop">
+    <div class="modal">
+        <h2 id="facultyModalTitle">Update</h2>
+        <form id="facultyActionForm">
+            <div id="facultyModalFields"></div>
+            <div class="modal-actions">
+                <button type="button" style="background:#eef2f7;color:#334155" onclick="closeFacultyModal()">Cancel</button>
+                <button type="submit" style="background:#2563eb;color:white">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

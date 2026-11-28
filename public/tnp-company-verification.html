@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Company Verification - GHR Intern-Track
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f8fc;
+            color: #172033;
+        }
+
+
+        /* ==========================================
+           HEADER
+        ========================================== */
+
+        .header {
+
+            background: white;
+
+            border-bottom:
+                1px solid #dce4ef;
+
+            padding:
+                18px 40px;
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+        }
+
+
+        .brand {
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            color: #111827;
+        }
+
+
+        .brand span {
+
+            color: #2864e8;
+        }
+
+
+        .back-btn {
+
+            border: none;
+
+            background: #2864e8;
+
+            color: white;
+
+            padding:
+                11px 20px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: 700;
+        }
+
+
+        .back-btn:hover {
+
+            background: #1f54c9;
+        }
+
+
+        /* ==========================================
+           MAIN
+        ========================================== */
+
+        .container {
+
+            max-width: 1200px;
+
+            margin: 0 auto;
+
+            padding:
+                40px 25px 60px;
+        }
+
+
+        .page-title {
+
+            margin-bottom: 30px;
+        }
+
+
+        .page-title h1 {
+
+            margin:
+                0 0 8px;
+
+            font-size: 34px;
+
+            color: #111827;
+        }
+
+
+        .page-title p {
+
+            margin: 0;
+
+            color: #60738d;
+
+            font-size: 16px;
+        }
+
+
+        /* ==========================================
+           MESSAGE
+        ========================================== */
+
+        #message {
+
+            margin-bottom: 20px;
+        }
+
+
+        .success-message {
+
+            background: #ecfdf5;
+
+            border:
+                1px solid #a7f3d0;
+
+            color: #047857;
+
+            padding: 14px;
+
+            border-radius: 8px;
+        }
+
+
+        .error-message {
+
+            background: #fef2f2;
+
+            border:
+                1px solid #fecaca;
+
+            color: #b91c1c;
+
+            padding: 14px;
+
+            border-radius: 8px;
+        }
+
+
+        /* ==========================================
+           COMPANY LIST
+        ========================================== */
+
+        #companyList {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 20px;
+        }
+
+
+        .company-card {
+
+            background: white;
+
+            border:
+                1px solid #dce4ef;
+
+            border-radius: 14px;
+
+            padding: 25px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.05);
+        }
+
+
+        .company-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+
+        .company-header h2 {
+
+            margin: 0;
+
+            font-size: 24px;
+
+            color: #243b5a;
+        }
+
+
+        /* ==========================================
+           STATUS
+        ========================================== */
+
+        .status {
+
+            padding:
+                7px 13px;
+
+            border-radius: 20px;
+
+            font-size: 13px;
+
+            font-weight: 700;
+        }
+
+
+        .status-pending {
+
+            background: #fff7ed;
+
+            color: #c2410c;
+        }
+
+
+        .status-verified {
+
+            background: #ecfdf5;
+
+            color: #047857;
+        }
+
+
+        /* ==========================================
+           DETAILS
+        ========================================== */
+
+        .company-details {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 15px 25px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .detail {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 5px;
+        }
+
+
+        .detail strong {
+
+            color: #60738d;
+
+            font-size: 13px;
+        }
+
+
+        .detail span {
+
+            color: #172033;
+
+            font-size: 15px;
+
+            word-break: break-word;
+        }
+
+
+        .full {
+
+            grid-column: 1 / -1;
+        }
+
+
+        /* ==========================================
+           VERIFY BUTTON
+        ========================================== */
+
+        .verify-btn {
+
+            border: none;
+
+            background: #16a34a;
+
+            color: white;
+
+            padding:
+                11px 20px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-weight: 700;
+        }
+
+
+        .verify-btn:hover {
+
+            background: #15803d;
+        }
+
+
+        .verify-btn:disabled {
+
+            background: #94a3b8;
+
+            cursor: not-allowed;
+        }
+
+
+        /* ==========================================
+           EMPTY
+        ========================================== */
+
+        .empty-message {
+
+            background: white;
+
+            border:
+                1px solid #dce4ef;
+
+            border-radius: 14px;
+
+            padding: 40px;
+
+            text-align: center;
+
+            color: #60738d;
+        }
+
+
+        /* ==========================================
+           MOBILE
+        ========================================== */
+
+        @media (max-width: 700px) {
+
+            .header {
+
+                padding:
+                    15px 20px;
+
+            }
+
+
+            .container {
+
+                padding:
+                    25px 15px 40px;
+
+            }
+
+
+            .company-details {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .full {
+
+                grid-column: auto;
+
+            }
+
+
+            .company-header {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                gap: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     HEADER
+========================================== -->
+
+<header class="header">
+
+    <div class="brand">
+
+        <span>GHR</span>
+        Intern-Track
+
+    </div>
+
+
+    <button
+        class="back-btn"
+        onclick="window.location.href='tnp-dashboard.html'"
+    >
+
+        Back to Dashboard
+
+    </button>
+
+</header>
+
+
+
+<!-- ==========================================
+     MAIN
+========================================== -->
+
+<main class="container">
+
+
+    <div class="page-title">
+
+        <h1>
+            Company Verification
+        </h1>
+
+        <p>
+            Review company profiles and verify
+            eligible companies.
+        </p>
+
+    </div>
+
+
+    <div id="message"></div>
+
+
+    <div id="companyList">
+
+        Loading companies...
+
+    </div>
+
+
+</main>
+
+
+
+<script>
+
+
+// ==========================================
+// CHECK LOGIN
+// ==========================================
+
+const storedUser =
+    localStorage.getItem(
+        "loggedInUser"
+    );
+
+
+if (!storedUser) {
+
+    alert(
+        "Please login first."
+    );
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+const loggedInUser =
+    JSON.parse(storedUser);
+
+
+// ==========================================
+// CHECK TNP ROLE
+// ==========================================
+
+if (
+    loggedInUser.role !== "tnp"
+) {
+
+    alert(
+        "Access denied. TNP account required."
+    );
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+
+// ==========================================
+// LOAD COMPANIES
+// ==========================================
+
+async function loadCompanies() {
+
+    const companyList =
+        document.getElementById(
+            "companyList"
+        );
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/auth/tnp/companies"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Failed to load companies."
+            );
+
+        }
+
+
+        const companies =
+            data.companies;
+
+
+        // ==========================================
+        // NO COMPANIES
+        // ==========================================
+
+        if (
+            !companies ||
+            companies.length === 0
+        ) {
+
+            companyList.innerHTML = `
+
+                <div class="empty-message">
+
+                    No company profiles
+                    found.
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+        // ==========================================
+        // DISPLAY COMPANIES
+        // ==========================================
+
+        companyList.innerHTML =
+            companies.map(
+                company => {
+
+                    const isVerified =
+                        company.verification_status ===
+                        "COMPANY_VERIFIED";
+
+
+                    return `
+
+                        <div
+                            class="company-card"
+                        >
+
+                            <div
+                                class="company-header"
+                            >
+
+                                <h2>
+                                    ${escapeHtml(
+                                        company.company_name
+                                    )}
+                                </h2>
+
+
+                                <span
+                                    class="status ${
+                                        isVerified
+                                            ? "status-verified"
+                                            : "status-pending"
+                                    }"
+                                >
+
+                                    ${escapeHtml(
+                                        company.verification_status ||
+                                        "PENDING"
+                                    )}
+
+                                </span>
+
+                            </div>
+
+
+                            <div
+                                class="company-details"
+                            >
+
+
+                                <div
+                                    class="detail"
+                                >
+
+                                    <strong>
+                                        Company Email
+                                    </strong>
+
+                                    <span>
+                                        ${escapeHtml(
+                                            company.company_email
+                                        )}
+                                    </span>
+
+                                </div>
+
+
+
+                                <div
+                                    class="detail"
+                                >
+
+                                    <strong>
+                                        Official Email Domain
+                                    </strong>
+
+                                    <span>
+                                        ${escapeHtml(
+                                            company.official_email_domain
+                                        )}
+                                    </span>
+
+                                </div>
+
+
+
+                                <div
+                                    class="detail"
+                                >
+
+                                    <strong>
+                                        Website
+                                    </strong>
+
+                                    <span>
+                                        ${escapeHtml(
+                                            company.website
+                                        )}
+                                    </span>
+
+                                </div>
+
+
+
+                                <div
+                                    class="detail"
+                                >
+
+                                    <strong>
+                                        Industry
+                                    </strong>
+
+                                    <span>
+                                        ${escapeHtml(
+                                            company.industry
+                                        )}
+                                    </span>
+
+                                </div>
+
+
+
+                                <div
+                                    class="detail full"
+                                >
+
+                                    <strong>
+                                        Company Address
+                                    </strong>
+
+                                    <span>
+                                        ${escapeHtml(
+                                            company.address
+                                        )}
+                                    </span>
+
+                                </div>
+
+
+
+                                <div
+                                    class="detail"
+                                >
+
+                                    <strong>
+                                        Contact Person
+                                    </strong>
+
+                                    <span>
+                                        ${escapeHtml(
+                                            company.contact_person
+                                        )}
+                                    </span>
+
+                                </div>
+
+
+
+                                <div
+                                    class="detail"
+                                >
+
+                                    <strong>
+                                        Contact Mobile
+                                    </strong>
+
+                                    <span>
+                                        ${escapeHtml(
+                                            company.contact_mobile
+                                        )}
+                                    </span>
+
+                                </div>
+
+
+                            </div>
+
+
+                            ${
+                                isVerified
+
+                                ?
+
+                                `
+
+                                <button
+                                    class="verify-btn"
+                                    disabled
+                                >
+                                    ✓ Company Verified
+                                </button>
+
+                                `
+
+                                :
+
+                                `
+
+                                <button
+                                    class="verify-btn"
+                                    onclick="verifyCompany(
+                                        ${company.company_id}
+                                    )"
+                                >
+
+                                    Verify Company
+
+                                </button>
+
+                                `
+
+                            }
+
+
+                        </div>
+
+                    `;
+
+                }
+            ).join("");
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Company loading error:",
+            error
+        );
+
+
+        companyList.innerHTML = `
+
+            <div class="error-message">
+
+                ${escapeHtml(
+                    error.message
+                )}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+// ==========================================
+// VERIFY COMPANY
+// ==========================================
+
+async function verifyCompany(
+    companyId
+) {
+
+    const confirmed =
+        confirm(
+            "Are you sure you want to verify this company?"
+        );
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                `/api/auth/tnp/company/${companyId}/verify`,
+                {
+                    method: "PUT"
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.message ||
+                "Failed to verify company."
+            );
+
+        }
+
+
+        document.getElementById(
+            "message"
+        ).innerHTML = `
+
+            <div class="success-message">
+
+                ${escapeHtml(
+                    data.message
+                )}
+
+            </div>
+
+        `;
+
+
+        // Reload company list
+
+        loadCompanies();
+
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Company verification error:",
+            error
+        );
+
+
+        document.getElementById(
+            "message"
+        ).innerHTML = `
+
+            <div class="error-message">
+
+                ${escapeHtml(
+                    error.message
+                )}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+// ==========================================
+// HTML ESCAPE
+// ==========================================
+
+function escapeHtml(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+        .replace(
+            /</g,
+            "&lt;"
+        )
+        .replace(
+            />/g,
+            "&gt;"
+        )
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+
+// ==========================================
+// LOAD PAGE
+// ==========================================
+
+loadCompanies();
+
+
+</script>
+
+
+</body>
+
+</html>

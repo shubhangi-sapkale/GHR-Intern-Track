@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Assignment | GHR Intern-Track</title>
+    <meta name="description" content="TNP Faculty Assignment — assign faculty members to verified college and self-found internships.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* ==========================================
+           FACULTY ASSIGNMENT PAGE
+        ========================================== */
+        body { background: #f8fafc; margin: 0; font-family: Arial, sans-serif; color: #172033; }
+
+        .page { min-height: 100vh; padding: 35px 20px 60px; }
+        .container { max-width: 1200px; margin: auto; }
+
+        /* Header */
+        .head { margin-bottom: 25px; }
+        .head h1 { margin: 0 0 8px; color: #0f172a; font-size: 30px; }
+        .head p { color: #64748b; margin: 0; }
+        .section-label { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #2563eb; text-transform: uppercase; margin: 0 0 6px; }
+
+        /* Toolbar */
+        .toolbar { margin-bottom: 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .toolbar button { border: 0; padding: 10px 16px; border-radius: 8px; background: #eef2ff; color: #2563eb; font-weight: 700; cursor: pointer; font-size: 14px; }
+        .toolbar button:hover { background: #dbeafe; }
+
+        /* Stats bar */
+        .stats-bar { display: flex; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+        .stat-chip { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 18px; font-size: 14px; }
+        .stat-chip strong { color: #2563eb; font-size: 22px; display: block; }
+        .stat-chip span { color: #64748b; }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+        /* Card */
+        .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; box-shadow: 0 2px 8px rgba(15,23,42,.04); transition: box-shadow .2s; }
+        .card:hover { box-shadow: 0 6px 20px rgba(15,23,42,.09); }
+        .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+        .card h2 { margin: 0; font-size: 17px; color: #0f172a; flex: 1; }
+        .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+        .badge-college { background: #dbeafe; color: #1d4ed8; }
+        .badge-selffound { background: #fef3c7; color: #b45309; }
+
+        .card p { margin: 5px 0; color: #64748b; font-size: 14px; }
+        .card p strong { color: #334155; }
+
+        /* Faculty selector */
+        .card label { display: block; font-weight: 700; color: #334155; margin-top: 16px; margin-bottom: 6px; font-size: 14px; }
+        .card select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #f8fafc; }
+        .card select:focus { outline: none; border-color: #2563eb; }
+
+        /* Assign button */
+        .assign-btn { margin-top: 12px; border: 0; padding: 10px 18px; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 700; cursor: pointer; font-size: 14px; width: 100%; }
+        .assign-btn:hover { background: #1d4ed8; }
+        .assign-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        /* Status messages */
+        .card-msg { font-size: 13px; margin-top: 8px; padding: 7px 10px; border-radius: 7px; display: none; }
+        .card-msg.success { background: #dcfce7; color: #166534; display: block; }
+        .card-msg.error { background: #fee2e2; color: #991b1b; display: block; }
+
+        /* Empty / loading */
+        .empty { background: #fff; border: 1px dashed #cbd5e1; padding: 30px 20px; border-radius: 10px; color: #64748b; text-align: center; grid-column: 1 / -1; }
+        .empty h2 { color: #334155; margin: 0 0 8px; }
+        .empty p { margin: 0; }
+
+        .loading-state { background: #fff; border: 1px dashed #cbd5e1; padding: 30px; border-radius: 10px; color: #94a3b8; text-align: center; grid-column: 1 / -1; font-size: 15px; }
+
+        /* Page error banner */
+        .page-error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; display: none; font-size: 14px; }
+
+        @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+        @media (max-width: 600px) { .stats-bar { flex-direction: column; } }
+    </style>
+</head>
+<body>
+<main class="page">
+    <div class="container">
+
+        <!-- Page header -->
+        <div class="head">
+            <p class="section-label">TNP PORTAL</p>
+            <h1>Faculty Assignment</h1>
+            <p>Assign a faculty member to each verified internship so the faculty can track and monitor the selected student.</p>
+        </div>
+
+        <!-- Back button -->
+        <div class="toolbar">
+            <button id="backBtn" onclick="window.location.href='tnp-dashboard.html'">← Back to Dashboard</button>
+            <button id="refreshBtn">↻ Refresh</button>
+        </div>
+
+        <!-- Page-level error banner (shown if APIs fail fatally) -->
+        <div id="pageError" class="page-error"></div>
+
+        <!-- Stats bar -->
+        <div class="stats-bar">
+            <div class="stat-chip"><strong id="statTotal">—</strong><span>Awaiting Assignment</span></div>
+            <div class="stat-chip"><strong id="statCollege">—</strong><span>College Internships</span></div>
+            <div class="stat-chip"><strong id="statSelfFound">—</strong><span>Self Found Internships</span></div>
+            <div class="stat-chip"><strong id="statFaculty">—</strong><span>Faculty Available</span></div>
+        </div>
+
+        <!-- Internship cards grid -->
+        <div id="facultyAssignmentList" class="grid">
+            <div class="loading-state">Loading internships and faculty...</div>
+        </div>
+
+    </div>
+</main>
+
+<script>
+// ==========================================
+// TNP FACULTY ASSIGNMENT — PAGE CONTROLLER
+// Loads both college and self-found verified
+// internships that are awaiting faculty assignment.
+// ==========================================
+(() => {
+    // ---- Helpers ----
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v ?? '').replace(/[&<>'"/]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;','/':'&#x2F;'}[c]));
+
+    const apiJson = async (url, opts = {}) => {
+        const r = await fetch(url, opts);
+        const text = await r.text();
+        let data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text }; }
+        if (!r.ok) throw new Error(data.message || `Request failed (${r.status})`);
+        return data;
+    };
+
+    // ---- Auth check ----
+    let currentUser;
+    try { currentUser = JSON.parse(localStorage.getItem('loggedInUser') || 'null'); } catch { currentUser = null; }
+    if (!currentUser || currentUser.role !== 'tnp') {
+        alert('TNP login required.');
+        window.location.href = 'login.html';
+        return; // stop execution
+    }
+    const uid = currentUser.userId;
+
+    // ---- State ----
+    let facultyList = [];      // [{faculty_id, full_name, department}, ...]
+    let internshipList = [];   // [{id, type, internship_title, ...}, ...]
+
+    // ---- DOM refs ----
+    const listEl = $('facultyAssignmentList');
+    const pageError = $('pageError');
+
+    // ---- Show / hide page-level error ----
+    function showPageError(msg) {
+        pageError.textContent = msg;
+        pageError.style.display = 'block';
+    }
+    function clearPageError() {
+        pageError.textContent = '';
+        pageError.style.display = 'none';
+    }
+
+    // ---- Update stats ----
+    function updateStats() {
+        const college = internshipList.filter(i => i.type === 'COLLEGE').length;
+        const sf = internshipList.filter(i => i.type === 'SELF_FOUND').length;
+        $('statTotal').textContent = internshipList.length;
+        $('statCollege').textContent = college;
+        $('statSelfFound').textContent = sf;
+        $('statFaculty').textContent = facultyList.length;
+    }
+
+    // ---- Build faculty dropdown options ----
+    function buildFacultyOptions(selectedId = '') {
+        if (!facultyList.length) return '<option value="">No faculty available</option>';
+        return '<option value="">— Select Faculty —</option>' +
+            facultyList.map(f =>
+                `<option value="${esc(String(f.faculty_id))}" ${String(f.faculty_id) === String(selectedId) ? 'selected' : ''}>
+                    ${esc(f.full_name)} — ${esc(f.department)}
+                </option>`
+            ).join('');
+    }
+
+    // ---- Render the grid ----
+    function renderList() {
+        if (!internshipList.length) {
+            listEl.innerHTML = `
+                <div class="empty">
+                    <h2>✅ No Internships Awaiting Assignment</h2>
+                    <p>All verified internships have been assigned to a faculty member, or there are no verified internships yet.</p>
+                </div>`;
+            return;
+        }
+
+        listEl.innerHTML = internshipList.map((item, idx) => {
+            const typeBadge = item.type === 'COLLEGE'
+                ? '<span class="badge badge-college">College / Portal</span>'
+                : '<span class="badge badge-selffound">Self Found</span>';
+
+            return `
+            <div class="card" id="card-${idx}">
+                <div class="card-header">
+                    <h2>${esc(item.internship_title)}</h2>
+                    ${typeBadge}
+                </div>
+                <p><strong>Company:</strong> ${esc(item.company_name)}</p>
+                <p><strong>Student:</strong> ${esc(item.student_name)} <span style="color:#94a3b8">(${esc(item.enrollment_no)})</span></p>
+                <p><strong>Role:</strong> ${esc(item.role)}</p>
+                <p><strong>Location:</strong> ${esc(item.location)} &nbsp;|&nbsp; <strong>Work Mode:</strong> ${esc(item.work_mode)}</p>
+                <p><strong>Duration:</strong> ${esc(item.start_date)} → ${esc(item.end_date)}</p>
+
+                <label for="faculty-select-${idx}">Assign Faculty</label>
+                <select id="faculty-select-${idx}" data-idx="${idx}">
+                    ${buildFacultyOptions()}
+                </select>
+
+                <button class="assign-btn" id="assign-btn-${idx}" data-idx="${idx}">
+                    Assign Faculty
+                </button>
+                <div class="card-msg" id="card-msg-${idx}"></div>
+            </div>`;
+        }).join('');
+
+        // Attach assign button listeners
+        internshipList.forEach((item, idx) => {
+            const btn = $(`assign-btn-${idx}`);
+            if (btn) btn.addEventListener('click', () => assignFaculty(item, idx));
+        });
+    }
+
+    // ---- Assign faculty action ----
+    async function assignFaculty(item, idx) {
+        const selectEl = $(`faculty-select-${idx}`);
+        const msgEl = $(`card-msg-${idx}`);
+        const btn = $(`assign-btn-${idx}`);
+
+        const facultyId = selectEl ? selectEl.value : '';
+        if (!facultyId) {
+            showMsg(msgEl, 'Please select a faculty member.', 'error');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Assigning...';
+        clearMsg(msgEl);
+
+        try {
+            let url, body;
+
+            if (item.type === 'COLLEGE') {
+                // College internship: PUT /api/auth/tnp/internships/:id/assign-faculty
+                url = `/api/auth/tnp/internships/${item.id}/assign-faculty`;
+            } else {
+                // Self Found internship: PUT /api/auth/tnp/self-found-internships/:id/assign-faculty
+                url = `/api/auth/tnp/self-found-internships/${item.id}/assign-faculty`;
+            }
+
+            body = JSON.stringify({ userId: uid, facultyId: Number(facultyId) });
+
+            const data = await apiJson(url, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body
+            });
+
+            showMsg(msgEl, data.message || 'Faculty assigned successfully!', 'success');
+
+            // Remove card from list after 1.2 seconds and refresh stats
+            setTimeout(() => {
+                internshipList = internshipList.filter((_, i) => i !== idx);
+                updateStats();
+                renderList();
+            }, 1200);
+
+        } catch (err) {
+            showMsg(msgEl, err.message || 'Failed to assign faculty.', 'error');
+            btn.disabled = false;
+            btn.textContent = 'Assign Faculty';
+        }
+    }
+
+    function showMsg(el, text, type) {
+        if (!el) return;
+        el.textContent = text;
+        el.className = `card-msg ${type}`;
+    }
+    function clearMsg(el) {
+        if (!el) return;
+        el.textContent = '';
+        el.className = 'card-msg';
+    }
+
+    // ---- Load faculty list ----
+    async function loadFaculty() {
+        try {
+            const data = await apiJson(`/api/auth/tnp/faculty?userId=${uid}`);
+            facultyList = data.faculty || [];
+        } catch (err) {
+            showPageError(`Could not load faculty list: ${err.message}`);
+            facultyList = [];
+        }
+    }
+
+    // ---- Load eligible internships ----
+    async function loadInternships() {
+        try {
+            const data = await apiJson(`/api/auth/tnp/internships-for-faculty-assignment?userId=${uid}`);
+            internshipList = data.internships || [];
+        } catch (err) {
+            showPageError(`Could not load internships: ${err.message}`);
+            internshipList = [];
+        }
+    }
+
+    // ---- Initial load ----
+    async function init() {
+        clearPageError();
+        listEl.innerHTML = '<div class="loading-state">Loading internships and faculty…</div>';
+
+        // Load both in parallel
+        await Promise.all([loadFaculty(), loadInternships()]);
+
+        updateStats();
+        renderList();
+    }
+
+    // ---- Refresh button ----
+    const refreshBtn = $('refreshBtn');
+    if (refreshBtn) refreshBtn.addEventListener('click', init);
+
+    // ---- Kick off ----
+    init();
+})();
+</script>
+</body>
+</html>

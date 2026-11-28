@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Company Profile - GHR Intern-Track</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+
+<body>
+
+    <main>
+
+        <h1>
+            <span>GHR</span> Intern-Track
+        </h1>
+
+        <h2>Company Profile</h2>
+
+        <p>
+            Complete your company profile before posting internships.
+        </p>
+
+
+        <div id="message"></div>
+
+
+        <form id="companyProfileForm">
+
+
+            <!-- Company Name -->
+
+            <label for="companyName">
+                Company Name *
+            </label>
+
+            <input
+                type="text"
+                id="companyName"
+                required
+                placeholder="Example: ABC Technologies"
+            >
+
+
+            <!-- Company Email -->
+
+            <label for="companyEmail">
+                Company Email *
+            </label>
+
+            <input
+                type="email"
+                id="companyEmail"
+                required
+                placeholder="company@example.com"
+            >
+
+
+            <!-- Official Email Domain -->
+
+            <label for="officialEmailDomain">
+                Official Email Domain *
+            </label>
+
+            <input
+                type="text"
+                id="officialEmailDomain"
+                required
+                placeholder="example.com"
+            >
+
+
+            <!-- Website -->
+
+            <label for="website">
+                Company Website *
+            </label>
+
+            <input
+                type="url"
+                id="website"
+                required
+                placeholder="https://www.example.com"
+            >
+
+
+            <!-- Industry -->
+
+            <label for="industry">
+                Industry *
+            </label>
+
+            <input
+                type="text"
+                id="industry"
+                required
+                placeholder="Example: Information Technology"
+            >
+
+
+            <!-- Address -->
+
+            <label for="address">
+                Company Address *
+            </label>
+
+            <textarea
+                id="address"
+                rows="4"
+                required
+                placeholder="Enter complete company address"
+            ></textarea>
+
+
+            <!-- Contact Person -->
+
+            <label for="contactPerson">
+                Contact Person *
+            </label>
+
+            <input
+                type="text"
+                id="contactPerson"
+                required
+                placeholder="Enter contact person's name"
+            >
+
+
+            <!-- Contact Mobile -->
+
+            <label for="contactMobile">
+                Contact Mobile *
+            </label>
+
+            <input
+                type="tel"
+                id="contactMobile"
+                required
+                placeholder="Enter contact mobile number"
+            >
+
+
+            <!-- Verification Status -->
+
+            <label for="verificationStatus">
+                Verification Status
+            </label>
+
+            <input
+                type="text"
+                id="verificationStatus"
+                value="PENDING"
+                readonly
+            >
+            <small style="color:#60738d;">
+                    Verification status can only be changed by TNP/Faculty/Admin.
+            </small>
+
+            <div class="form-buttons">
+
+                <button type="submit">
+                    Save Company Profile
+                </button>
+
+                <button
+                    type="button"
+                    onclick="window.location.href='company-dashboard.html'"
+                >
+                    Back to Dashboard
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script>
+
+    // ==========================================
+    // GET LOGGED IN USER
+    // ==========================================
+
+    const user =
+        JSON.parse(localStorage.getItem("loggedInUser"));
+
+    if (!user || !user.userId) {
+
+        alert("Please login first.");
+
+        window.location.href = "login.html";
+
+    }
+
+    const userId = user.userId;
+
+    // Track whether company profile already exists
+    let companyProfileExists = false;
+
+
+    // ==========================================
+    // LOAD COMPANY PROFILE
+    // ==========================================
+
+    async function loadCompanyProfile() {
+
+        try {
+
+            const response = await fetch(
+                `/api/auth/company-profile/${userId}`
+            );
+
+            // Profile does not exist yet
+            if (response.status === 404) {
+
+                console.log(
+                    "Company profile does not exist yet."
+                );
+
+                return;
+            }
+
+
+            const data = await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    data.message ||
+                    "Failed to load company profile."
+                );
+
+            }
+
+
+            // Profile exists
+            companyProfileExists = true;
+
+
+            // Fill form
+
+            document.getElementById(
+                "companyName"
+            ).value =
+                data.company_name || "";
+
+
+            document.getElementById(
+                "companyEmail"
+            ).value =
+                data.company_email || "";
+
+
+            document.getElementById(
+                "officialEmailDomain"
+            ).value =
+                data.official_email_domain || "";
+
+
+            document.getElementById(
+                "website"
+            ).value =
+                data.website || "";
+
+
+            document.getElementById(
+                "industry"
+            ).value =
+                data.industry || "";
+
+
+            document.getElementById(
+                "address"
+            ).value =
+                data.address || "";
+
+
+            document.getElementById(
+                "contactPerson"
+            ).value =
+                data.contact_person || "";
+
+
+            document.getElementById(
+                "contactMobile"
+            ).value =
+                data.contact_mobile || "";
+
+
+            document.getElementById(
+                "verificationStatus"
+            ).value =
+                data.verification_status || "PENDING";
+
+
+            console.log(
+                "Company profile loaded successfully."
+            );
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Company profile loading error:",
+                error
+            );
+
+        }
+
+    }
+
+
+    // ==========================================
+    // SAVE / UPDATE COMPANY PROFILE
+    // ==========================================
+
+    document
+        .getElementById("companyProfileForm")
+        .addEventListener(
+            "submit",
+            async function (event) {
+
+                event.preventDefault();
+
+
+                const profileData = {
+
+                    userId: userId,
+
+                    companyName:
+                        document
+                            .getElementById("companyName")
+                            .value
+                            .trim(),
+
+                    companyEmail:
+                        document
+                            .getElementById("companyEmail")
+                            .value
+                            .trim(),
+
+                    officialEmailDomain:
+                        document
+                            .getElementById("officialEmailDomain")
+                            .value
+                            .trim(),
+
+                    website:
+                        document
+                            .getElementById("website")
+                            .value
+                            .trim(),
+
+                    industry:
+                        document
+                            .getElementById("industry")
+                            .value
+                            .trim(),
+
+                    address:
+                        document
+                            .getElementById("address")
+                            .value
+                            .trim(),
+
+                    contactPerson:
+                        document
+                            .getElementById("contactPerson")
+                            .value
+                            .trim(),
+
+                    contactMobile:
+                        document
+                            .getElementById("contactMobile")
+                            .value
+                            .trim()
+
+                };
+
+
+                try {
+
+                    // CREATE if profile does not exist
+                    // UPDATE if profile already exists
+
+                    const method =
+                        companyProfileExists
+                            ? "PUT"
+                            : "POST";
+
+
+                    const url =
+                        companyProfileExists
+                            ? `/api/auth/company-profile/${userId}`
+                            : "/api/auth/company-profile";
+
+
+                    const response =
+                        await fetch(
+                            url,
+                            {
+                                method: method,
+
+                                headers: {
+                                    "Content-Type":
+                                        "application/json"
+                                },
+
+                                body:
+                                    JSON.stringify(
+                                        profileData
+                                    )
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            data.message ||
+                            "Failed to save company profile."
+                        );
+
+                    }
+
+
+                    // Show success message
+
+                    document.getElementById(
+                        "message"
+                    ).innerHTML = `
+                        <div class="success-message">
+                            ${data.message}
+                        </div>
+                    `;
+
+
+                    // Profile now exists
+
+                    companyProfileExists = true;
+
+
+                    document.getElementById(
+                        "verificationStatus"
+                    ).value = "PENDING";
+
+                    console.log(
+                        "Company profile saved successfully."
+                    );
+
+                }
+
+                catch (error) {
+
+                    console.error(
+                        "Company profile save error:",
+                        error
+                    );
+
+
+                    document.getElementById(
+                        "message"
+                    ).innerHTML = `
+                        <div class="error-message">
+                            ${error.message}
+                        </div>
+                    `;
+
+                }
+
+            }
+        );
+
+
+    // ==========================================
+    // LOAD PROFILE WHEN PAGE OPENS
+    // ==========================================
+
+    loadCompanyProfile();
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Self Found Verification | GHR Intern-Track</title>
+    <link rel="stylesheet" href="css/tnp-self-found-verification.css">
+</head>
+
+<body class="tnp-self-found-page">
+    <header>
+        <h1><span>GHR</span> Intern-Track</h1>
+        <div>🧑‍💼 <strong>TNP</strong>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
+    <main>
+        <p class="section-label">TNP VERIFICATION</p>
+        <h2>Self Found Internship Verification</h2>
+        <p>Review student-submitted Self Found Internships and verify or reject them.</p>
+        <div id="selfFoundList">Loading...</div>
+    </main>
+    <script src="js/app.js"></script>
+    <script>
+        (() => {
+            const u = JSON.parse(localStorage.getItem('loggedInUser') || 'null');
+            if (!u || u.role !== 'tnp') {
+                alert('TNP login required.');
+                location.href = 'login.html'; return;
+            }
+            const list = document.getElementById('selfFoundList');
+            async function req(url, o = {}) {
+                const r = await fetch(url, o);
+                const d = await r.json(); if (!r.ok) throw Error(d.message || 'Request failed');
+                return d;
+            }
+            async function load() {
+                try {
+                    const d = await req('/api/auth/tnp/self-found-internships');
+                    const a = d.internships || []; list.innerHTML = a.length ? a.map(x => `
+                        <div class="dashboard-section"><h2>${x.internship_title}
+                        </h2><p><strong>Student:</strong> ${x.student_name} 
+                        (${x.enrollment_no})</p><p><strong>Company:</strong> ${x.company_name}
+                        </p><p><strong>Role:</strong> ${x.role}</p><p><strong>Location:</strong> 
+                        ${x.location}</p><p><strong>Work Mode:</strong> ${x.work_mode}
+                        </p><p><strong>Dates:</strong> ${x.start_date} - ${x.end_date}
+                        </p><p><strong>Payment:</strong> ${x.payment_mode}${x.stipend_amount ? ' - ' + x.stipend_amount : ''}</p>
+                        <p>${x.description}</p>${x.offer_letter_path ? `<a target="_blank" href="/uploads/${encodeURIComponent(x.offer_letter_path)}">
+                        Offer Letter</a>`: ''}
+                         ${x.joining_letter_path ? `<a target="_blank" href="/uploads/${encodeURIComponent(x.joining_letter_path)}">
+                         Joining Letter</a>`: ''}<div><button data-id="${x.self_found_internship_id}" 
+                         class="verify">Verify</button><button data-id="${x.self_found_internship_id}" 
+                         class="reject">Reject</button></div></div>`).join('') : '<div class="empty-state"><h2>No pending Self Found Internships</h2></div>';
+                    document.querySelectorAll('.verify').forEach(b => b.onclick = async () => {
+                        try {
+                            alert((await req(`/api/auth/tnp/self-found-internships/${b.dataset.id}/verify`,
+                                {
+                                    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ userId: u.userId })
+                                })).message); load();
+                        }
+                        catch (e) {
+                            alert(e.message);
+                        }
+                    });
+                    document.querySelectorAll('.reject').forEach(b => b.onclick = async () => {
+                        const remarks = prompt('Enter rejection remarks:') || '';
+                        try {
+                            alert((await req(`/api/auth/tnp/self-found-internships/${b.dataset.id}/reject`, {
+                                method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ userId: u.userId, remarks })
+                            })).message);
+                            load();
+                        } catch (e) { alert(e.message); }
+                    });
+                }
+                catch (e) {
+                    list.innerHTML = `<div class="empty-state"><p>${e.message}</p></div>`;
+                }
+            } load();
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Post Internship - GHR Intern-Track</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <style>
+
+        /* ==========================================
+           POST INTERNSHIP PAGE
+        ========================================== */
+
+        .post-page {
+            min-height: 100vh;
+            background: #f5f8fc;
+            padding: 40px 20px 60px;
+        }
+
+        .post-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #dce4ef;
+            border-radius: 18px;
+            padding: 40px 45px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .post-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .post-header h1 {
+            margin: 0 0 10px;
+            font-size: 38px;
+            color: #111827;
+        }
+
+        .post-header h1 span {
+            color: #2864e8;
+        }
+
+        .post-header h2 {
+            margin: 0 0 10px;
+            font-size: 28px;
+            color: #111827;
+        }
+
+        .post-header p {
+            margin: 0;
+            color: #60738d;
+            font-size: 17px;
+        }
+
+        /* ==========================================
+           FORM
+        ========================================== */
+
+        #postInternshipForm {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            margin-bottom: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #243b5a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #cbd7e6;
+            border-radius: 10px;
+            padding: 13px 15px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #ffffff;
+            color: #172033;
+            outline: none;
+            transition: 0.2s ease;
+        }
+
+        .form-group input,
+        .form-group select {
+            height: 48px;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2864e8;
+            box-shadow: 0 0 0 3px rgba(40, 100, 232, 0.10);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #8a98aa;
+        }
+
+        /* ==========================================
+           BUTTONS
+        ========================================== */
+
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .form-actions button {
+            flex: 1;
+            height: 50px;
+            border: none;
+            border-radius: 9px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .btn-primary {
+            background: #2864e8;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1f54c9;
+        }
+
+        .btn-secondary {
+            background: #eef3fb;
+            color: #2864e8;
+            border: 1px solid #cbd7e6 !important;
+        }
+
+        .btn-secondary:hover {
+            background: #e2eafa;
+        }
+
+        /* ==========================================
+           MOBILE
+        ========================================== */
+
+        @media (max-width: 700px) {
+
+            .post-page {
+                padding: 20px 12px 40px;
+            }
+
+            .post-container {
+                padding: 25px 20px;
+                border-radius: 14px;
+            }
+
+            .post-header h1 {
+                font-size: 30px;
+            }
+
+            .post-header h2 {
+                font-size: 23px;
+            }
+
+            #postInternshipForm {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .form-actions {
+                grid-column: auto;
+                flex-direction: column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <main class="post-page">
+
+        <div class="post-container">
+
+            <!-- ==========================================
+                 HEADER
+            ========================================== -->
+
+            <div class="post-header">
+
+                <h1>
+                    <span>GHR</span> Intern-Track
+                </h1>
+
+                <h2>
+                    Post New Internship
+                </h2>
+
+                <p>
+                    Enter all internship details below.
+                </p>
+
+            </div>
+
+
+            <!-- ==========================================
+                 FORM
+            ========================================== -->
+
+            <form id="postInternshipForm">
+
+
+                <!-- Internship Title -->
+
+                <div class="form-group">
+
+                    <label for="internshipTitle">
+                        Internship Title *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="internshipTitle"
+                        required
+                        placeholder="Example: Web Development Internship"
+                    >
+
+                </div>
+
+
+                <!-- Role -->
+
+                <div class="form-group">
+
+                    <label for="internshipRole">
+                        Role *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="internshipRole"
+                        required
+                        placeholder="Example: Frontend Developer Intern"
+                    >
+
+                </div>
+
+
+                <!-- Description -->
+
+                <div class="form-group full-width">
+
+                    <label for="description">
+                        Description *
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="5"
+                        required
+                        placeholder="Describe the internship..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Location -->
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Location *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        required
+                        placeholder="Example: Mumbai"
+                    >
+
+                </div>
+
+
+                <!-- Work Mode -->
+
+                <div class="form-group">
+
+                    <label for="workMode">
+                        Work Mode *
+                    </label>
+
+                    <select
+                        id="workMode"
+                        required
+                    >
+
+                        <option value="">
+                            Select work mode
+                        </option>
+
+                        <option value="ONSITE">
+                            Onsite
+                        </option>
+
+                        <option value="HYBRID">
+                            Hybrid
+                        </option>
+
+                        <option value="REMOTE">
+                            Remote
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Start Date -->
+
+                <div class="form-group">
+
+                    <label for="startDate">
+                        Start Date *
+                    </label>
+
+                    <input
+                        type="date"
+                        id="startDate"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- End Date -->
+
+                <div class="form-group">
+
+                    <label for="endDate">
+                        End Date *
+                    </label>
+
+                    <input
+                        type="date"
+                        id="endDate"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Eligibility -->
+
+                <div class="form-group full-width">
+
+                    <label for="eligibilityCriteria">
+                        Eligibility Criteria *
+                    </label>
+
+                    <textarea
+                        id="eligibilityCriteria"
+                        rows="4"
+                        required
+                        placeholder="Example: B.E./B.Tech/MCA students"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Required Skills -->
+
+                <div class="form-group">
+
+                    <label for="requiredSkills">
+                        Required Skills *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="requiredSkills"
+                        required
+                        placeholder="Example: HTML, CSS, JavaScript, React"
+                    >
+
+                </div>
+
+
+                <!-- Internship Type -->
+
+                <div class="form-group">
+
+                    <label for="internshipType">
+                        Internship Type *
+                    </label>
+
+                    <select
+                        id="internshipType"
+                        required
+                    >
+
+                        <option value="">
+                            Select internship type
+                        </option>
+
+                        <option value="SELF_FOUND">
+                            Self Found
+                        </option>
+
+                        <option value="COLLEGE_PROVIDED">
+                            College Provided
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Payment Mode -->
+
+                <div class="form-group">
+
+                    <label for="paymentMode">
+                        Payment Mode *
+                    </label>
+
+                    <select
+                        id="paymentMode"
+                        required
+                    >
+
+                        <option value="">
+                            Select payment mode
+                        </option>
+
+                        <option value="PAID">
+                            Paid
+                        </option>
+
+                        <option value="UNPAID">
+                            Unpaid
+                        </option>
+
+                        <option value="STIPEND">
+                            Stipend
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Stipend Amount -->
+
+                <div class="form-group">
+
+                    <label for="stipendAmount">
+                        Stipend Amount
+                    </label>
+
+                    <input
+                        type="number"
+                        id="stipendAmount"
+                        min="0"
+                        step="0.01"
+                        placeholder="Example: 10000"
+                    >
+
+                </div>
+
+
+                <!-- Stipend Frequency -->
+
+                <div class="form-group">
+
+                    <label for="stipendFrequency">
+                        Stipend Frequency
+                    </label>
+
+                    <select id="stipendFrequency">
+
+                        <option value="">
+                            Select frequency
+                        </option>
+
+                        <option value="WEEKLY">
+                            Weekly
+                        </option>
+
+                        <option value="MONTHLY">
+                            Monthly
+                        </option>
+
+                        <option value="ONE_TIME">
+                            One Time
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Payment Details -->
+
+                <div class="form-group full-width">
+
+                    <label for="paymentDetails">
+                        Payment Details
+                    </label>
+
+                    <textarea
+                        id="paymentDetails"
+                        rows="3"
+                        placeholder="Example: Stipend will be paid after successful completion of each month."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- ==========================================
+                     BUTTONS
+                ========================================== -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="btn-primary"
+                    >
+                        Post Internship
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-secondary"
+                        onclick="window.location.href='company-dashboard.html'"
+                    >
+                        Back to Dashboard
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

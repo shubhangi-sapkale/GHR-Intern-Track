@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>My Internships - GHR Intern-Track</title>
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1>
+            <span>GHR</span> Intern-Track
+        </h1>
+
+        <div>
+
+            🏢 <strong>Company</strong>
+
+            <button id="logoutBtn">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main>
+
+        <p class="section-label">
+            COMPANY PORTAL
+        </p>
+
+        <h2>
+            My Internships
+        </h2>
+
+        <p>
+            View and manage the internship opportunities
+            posted by your company.
+        </p>
+
+
+        <!-- BACK BUTTON -->
+
+        <button
+            type="button"
+            onclick="window.location.href='company-dashboard.html'"
+        >
+            ← Back to Dashboard
+        </button>
+
+
+        <!-- INTERNSHIP LIST -->
+
+        <div
+            id="companyInternshipList"
+            class="internship-grid"
+        >
+
+            <div class="empty-state">
+
+                <h2>
+                    Loading Internships...
+                </h2>
+
+                <p>
+                    Please wait while we load your internships.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

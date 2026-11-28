@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | GHR Intern-Track</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Dashboard Navbar -->
+    <nav class="dashboard-navbar">
+
+        <div class="logo">
+            GHR <span>Intern-Track</span>
+        </div>
+
+        <div class="student-info">
+            <span>🎓 Student</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+
+    </nav>
+
+
+    <!-- Dashboard -->
+    <main class="dashboard-container">
+
+        <div class="dashboard-heading">
+            <p class="section-label">STUDENT PORTAL</p>
+
+            <h1>Welcome to your Dashboard 👋</h1>
+
+            <p>
+                Manage your profile, internships and applications
+                from one place.
+            </p>
+        </div>
+
+
+        <!-- Dashboard Cards -->
+        <section class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">👤</div>
+
+                <h3>My Profile</h3>
+
+                <p>
+                    View and manage your personal and academic
+                    information.
+                </p>
+
+                <a href="student-profile.html" class="dashboard-btn">
+                    View Profile
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">💼</div>
+
+                <h3>Internships</h3>
+
+                <p>
+                    Explore available internship opportunities
+                    matching your skills.
+                </p>
+
+                <button
+                    onclick="window.location.href='internships.html'"
+                >
+                    Find Internships
+                </button>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📝</div>
+
+                <h3>My Applications</h3>
+
+                <p>
+                    Track the status of your internship
+                    applications.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="window.location.href='my-applications.html'"
+                >
+                    My Applications
+                </button>
+            </div>
+
+
+            <!-- RESUME -->
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📄</div>
+
+                <h3>Resume</h3>
+
+                <p>
+                    Upload and manage your latest resume.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="window.location.href='student-profile.html'"
+                >
+                    Manage Resume
+                </button>
+            </div>
+
+
+            <!-- INTERNSHIP PROGRESS -->
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📊</div>
+
+                <h3>Internship Progress</h3>
+
+                <p>
+                    Track tasks, attendance and feedback during
+                    your internship.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="window.location.href='student-progress.html'"
+                >
+                    View Progress
+                </button>
+            </div>
+
+
+            <!-- CERTIFICATES -->
+
+            <div class="dashboard-card">
+                <div class="dashboard-icon">🏆</div>
+
+                <h3>Certificates</h3>
+
+                <p>
+                    View and verify your internship certificates.
+                </p>
+
+                <button
+                    type="button"
+                    onclick="window.location.href='student-certificates.html'"
+                >
+                    View Certificates
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- Quick Information -->
+        <section class="quick-info">
+
+            <div class="info-box">
+                <span>Applications</span>
+                <strong>0</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Selected</span>
+                <strong>0</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Internships</span>
+                <strong>0</strong>
+            </div>
+
+            <div class="info-box">
+                <span>Certificates</span>
+                <strong>0</strong>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

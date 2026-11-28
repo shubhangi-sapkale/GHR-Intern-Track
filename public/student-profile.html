@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile | GHR Intern-Track</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="dashboard-navbar">
+
+        <div class="logo">
+            GHR <span>Intern-Track</span>
+        </div>
+
+        <div class="student-info">
+            <span>🎓 Student</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+
+    </nav>
+
+
+    <!-- Profile Page -->
+    <main class="profile-container">
+
+        <div class="profile-heading">
+
+            <p class="section-label">STUDENT PROFILE</p>
+
+            <h1>Complete Your Profile</h1>
+
+            <p>
+                All fields are mandatory. Please provide accurate information.
+            </p>
+
+        </div>
+
+
+        <!-- IMPORTANT:
+             multipart/form-data is required because Resume is a file.
+        -->
+        <form id="studentProfileForm" class="profile-form" enctype="multipart/form-data">
+
+            <!-- ==========================================
+                 PERSONAL INFORMATION
+            =========================================== -->
+
+            <section class="profile-section">
+
+                <h2>Personal Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="enrollmentNo">
+                            Enrollment Number <span>*</span>
+                        </label>
+
+                        <input type="text" id="enrollmentNo" placeholder="Enter enrollment number" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="fullName">
+                            Full Name <span>*</span>
+                        </label>
+
+                        <input type="text" id="fullName" placeholder="Enter full name" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="dob">
+                            Date of Birth <span>*</span>
+                        </label>
+
+                        <input type="date" id="dob" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="gender">
+                            Gender <span>*</span>
+                        </label>
+
+                        <select id="gender" required>
+
+                            <option value="">
+                                Select gender
+                            </option>
+
+                            <option value="male">
+                                Male
+                            </option>
+
+                            <option value="female">
+                                Female
+                            </option>
+
+                            <option value="other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="mobile">
+                            Mobile Number <span>*</span>
+                        </label>
+
+                        <input type="tel" id="mobile" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}"
+                            maxlength="10" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="address">
+                            Address <span>*</span>
+                        </label>
+
+                        <input type="text" id="address" placeholder="Enter address" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="city">
+                            City <span>*</span>
+                        </label>
+
+                        <input type="text" id="city" placeholder="Enter city" required>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 ACADEMIC INFORMATION
+            =========================================== -->
+
+            <section class="profile-section">
+
+                <h2>Academic Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="department">
+                            Department <span>*</span>
+                        </label>
+
+                        <input type="text" id="department" placeholder="e.g. Computer Engineering" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="year">
+                            Academic Year <span>*</span>
+                        </label>
+
+                        <select id="year" required>
+
+                            <option value="">
+                                Select year
+                            </option>
+
+                            <option value="1">
+                                First Year
+                            </option>
+
+                            <option value="2">
+                                Second Year
+                            </option>
+
+                            <option value="3">
+                                Third Year
+                            </option>
+
+                            <option value="4">
+                                Final Year
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="semester">
+                            Semester <span>*</span>
+                        </label>
+
+                        <input type="number" id="semester" min="1" max="8" placeholder="1 - 8" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cgpa">
+                            CGPA <span>*</span>
+                        </label>
+
+                        <input type="number" id="cgpa" min="0" max="10" step="0.01" placeholder="e.g. 8.50" required>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 SKILLS
+            =========================================== -->
+
+            <section class="profile-section">
+
+                <h2>Skills</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="skills">
+                            Technical Skills <span>*</span>
+                        </label>
+
+                        <input type="text" id="skills" placeholder="e.g. Java, Python, SQL, React" required>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="softSkills">
+                            Soft Skills <span>*</span>
+                        </label>
+
+                        <input type="text" id="softSkills" placeholder="e.g. Communication, Leadership, Teamwork"
+                            required>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 INTERNSHIP PREFERENCES
+            =========================================== -->
+
+            <section class="profile-section">
+
+                <h2>Internship Preferences</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="preferredDomain">
+                            Preferred Domain <span>*</span>
+                        </label>
+
+                        <input type="text" id="preferredDomain" placeholder="e.g. Web Development" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="preferredJobRole">
+                            Preferred Job Role <span>*</span>
+                        </label>
+
+                        <input type="text" id="preferredJobRole" placeholder="e.g. Software Developer Intern" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="preferredLocation">
+                            Preferred Location <span>*</span>
+                        </label>
+
+                        <input type="text" id="preferredLocation" placeholder="e.g. Pune" required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="relocation">
+                            Willing to Relocate? <span>*</span>
+                        </label>
+
+                        <select id="relocation" required>
+
+                            <option value="">
+                                Select option
+                            </option>
+
+                            <option value="YES">
+                                Yes
+                            </option>
+
+                            <option value="NO">
+                                No
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="workMode">
+                            Preferred Work Mode <span>*</span>
+                        </label>
+
+                        <select id="workMode" required>
+
+                            <option value="">
+                                Select work mode
+                            </option>
+
+                            <option value="ONSITE">
+                                On-site
+                            </option>
+
+                            <option value="HYBRID">
+                                Hybrid
+                            </option>
+
+                            <option value="REMOTE">
+                                Remote
+                            </option>
+
+                            <option value="ANY">
+                                Any
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="internshipStatus">
+                            Internship Status <span>*</span>
+                        </label>
+
+                        <select id="internshipStatus" required>
+
+                            <option value="">
+                                Select internship status
+                            </option>
+
+                            <option value="NO_INTERNSHIP">
+                                No Internship
+                            </option>
+
+                            <option value="COLLEGE_PROVIDED">
+                                College Provided
+                            </option>
+
+                            <option value="SELF_FOUND">
+                                Self Found
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </section>
+            <!-- ==========================================
+                SELF FOUND INTERNSHIP
+            =========================================== -->
+
+            <section class="profile-section" id="selfFoundInternshipSection" style="display: none;">
+
+                <h2>Self Found Internship Details</h2>
+
+                <p>
+                    Please provide complete and accurate details of the internship
+                    and company you found yourself.
+                </p>
+
+
+                <!-- ==========================================
+                    COMPANY DETAILS
+                =========================================== -->
+
+                <h3>Company Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="selfCompanyName">
+                            Company Name <span>*</span>
+                        </label>
+
+                        <input type="text" id="selfCompanyName" placeholder="Enter company name">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfCompanyEmail">
+                            Company Email <span>*</span>
+                        </label>
+
+                        <input type="email" id="selfCompanyEmail" placeholder="Enter company email">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfCompanyWebsite">
+                            Company Website
+                        </label>
+
+                        <input type="url" id="selfCompanyWebsite" placeholder="https://example.com">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfCompanyIndustry">
+                            Industry <span>*</span>
+                        </label>
+
+                        <input type="text" id="selfCompanyIndustry" placeholder="e.g. IT, Finance, Healthcare">
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="selfCompanyAddress">
+                            Company Address <span>*</span>
+                        </label>
+
+                        <input type="text" id="selfCompanyAddress" placeholder="Enter complete company address">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfContactPerson">
+                            Contact Person <span>*</span>
+                        </label>
+
+                        <input type="text" id="selfContactPerson" placeholder="HR / Manager name">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfContactMobile">
+                            Contact Mobile <span>*</span>
+                        </label>
+
+                        <input type="tel" id="selfContactMobile" placeholder="Enter 10-digit mobile number"
+                            pattern="[0-9]{10}" maxlength="10">
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+                    INTERNSHIP DETAILS
+                =========================================== -->
+
+                <h3>Internship Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="selfInternshipTitle">
+                            Internship Title <span>*</span>
+                        </label>
+
+                        <input type="text" id="selfInternshipTitle" placeholder="e.g. Web Development Internship">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfInternshipRole">
+                            Internship Role <span>*</span>
+                        </label>
+
+                        <input type="text" id="selfInternshipRole" placeholder="e.g. Frontend Developer Intern">
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="selfInternshipDescription">
+                            Internship Description <span>*</span>
+                        </label>
+
+                        <textarea id="selfInternshipDescription" rows="4"
+                            placeholder="Describe the internship responsibilities and work"></textarea>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfInternshipLocation">
+                            Internship Location <span>*</span>
+                        </label>
+
+                        <input type="text" id="selfInternshipLocation" placeholder="e.g. Pune">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfInternshipWorkMode">
+                            Work Mode <span>*</span>
+                        </label>
+
+                        <select id="selfInternshipWorkMode">
+
+                            <option value="">
+                                Select work mode
+                            </option>
+
+                            <option value="ONSITE">
+                                On-site
+                            </option>
+
+                            <option value="HYBRID">
+                                Hybrid
+                            </option>
+
+                            <option value="REMOTE">
+                                Remote
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfStartDate">
+                            Start Date <span>*</span>
+                        </label>
+
+                        <input type="date" id="selfStartDate">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfEndDate">
+                            End Date <span>*</span>
+                        </label>
+
+                        <input type="date" id="selfEndDate">
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="selfRequiredSkills">
+                            Required Skills
+                        </label>
+
+                        <input type="text" id="selfRequiredSkills" placeholder="e.g. HTML, CSS, JavaScript, React">
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+                    PAYMENT DETAILS
+                =========================================== -->
+
+                <h3>Payment Details</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="selfPaymentMode">
+                            Payment Mode <span>*</span>
+                        </label>
+
+                        <select id="selfPaymentMode">
+
+                            <option value="">
+                                Select payment mode
+                            </option>
+
+                            <option value="PAID">
+                                Paid
+                            </option>
+
+                            <option value="UNPAID">
+                                Unpaid
+                            </option>
+
+                            <option value="STIPEND">
+                                Stipend
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group" id="selfStipendGroup" style="display: none;">
+
+                        <label for="selfStipendAmount">
+                            Stipend Amount (₹ / Month) <span>*</span>
+                        </label>
+
+                        <input type="number" id="selfStipendAmount" min="0" placeholder="e.g. 8000">
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==========================================
+                    DOCUMENTS
+                =========================================== -->
+
+                <h3>Internship Documents</h3>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+
+                        <label for="selfOfferLetter">
+                            Offer Letter <span>*</span>
+                        </label>
+
+                        <input type="file" id="selfOfferLetter" accept=".pdf">
+
+                        <small>
+                            Upload offer letter in PDF format.
+                        </small>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="selfJoiningLetter">
+                            Joining Letter
+                        </label>
+
+                        <input type="file" id="selfJoiningLetter" accept=".pdf">
+
+                        <small>
+                            Upload joining letter if available.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+            <!-- ==========================================
+                 RESUME
+            =========================================== -->
+
+            <section class="profile-section">
+
+                <h2>Resume</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+
+                        <label for="resume">
+                            Upload Resume <span>*</span>
+                        </label>
+
+                        <input type="file" id="resume" name="resume" accept=".pdf" required>
+                        <a id="resumeView" href="#" target="_blank" style="display: none; margin-top: 15px;"> View
+                            Resume </a>
+                        <small>
+                            Only PDF files are allowed.
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==========================================
+                 SUBMIT
+            =========================================== -->
+
+            <div class="profile-actions">
+
+                <button type="submit" class="login-submit">
+                    Save Profile
+                </button>
+                <button type="button" id="editProfileBtn" class="profile-edit-btn">
+                    Edit Profile
+                </button>
+
+                <a href="student-dashboard.html" class="profile-back">
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+    <script>
+
+        const internshipStatus =
+            document.getElementById("internshipStatus");
+
+        const selfFoundSection =
+            document.getElementById("selfFoundInternshipSection");
+
+        const paymentMode =
+            document.getElementById("selfPaymentMode");
+
+        const stipendGroup =
+            document.getElementById("selfStipendGroup");
+
+        const stipendAmount =
+            document.getElementById("selfStipendAmount");
+
+
+        // Show / hide Self Found Internship section
+        internshipStatus.addEventListener("change", function () {
+
+            if (this.value === "SELF_FOUND") {
+
+                selfFoundSection.style.display = "block";
+
+            } else {
+
+                selfFoundSection.style.display = "none";
+
+            }
+
+        });
+
+
+        // Show / hide stipend amount
+        paymentMode.addEventListener("change", function () {
+
+            if (this.value === "STIPEND") {
+
+                stipendGroup.style.display = "block";
+                stipendAmount.required = true;
+
+            } else {
+
+                stipendGroup.style.display = "none";
+                stipendAmount.required = false;
+                stipendAmount.value = "";
+
+            }
+
+        });
+
+    </script>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

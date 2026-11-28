@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TNP Certificate Verification | GHR Intern-Track</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{background:#f8fafc}.page{min-height:100vh;padding:35px 20px}.container{max-width:1200px;margin:auto}
+.head h1{margin:0 0 8px}.head p{color:#64748b}.toolbar{margin:20px 0}.toolbar button{border:0;padding:10px 16px;border-radius:8px;background:#eef2ff;color:#2563eb;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:22px}.card h2{margin:0 0 8px}.card p{margin:6px 0;color:#64748b}.card a{display:inline-block;margin:10px 0;color:#2563eb;font-weight:700}.card textarea{width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-top:10px}.actions{display:flex;gap:8px;margin-top:12px}.actions button{border:0;padding:10px 14px;border-radius:8px;color:#fff;cursor:pointer;font-weight:700}.verify{background:#16a34a}.reject{background:#dc2626}
+.empty{background:#fff;border:1px dashed #cbd5e1;padding:20px;border-radius:10px;color:#64748b}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="page"><div class="container">
+<div class="head">
+<p class="section-label">TNP PORTAL</p>
+<h1>Certificate Verification</h1>
+<p>Check the original certificate uploaded by the company. Approve genuine certificates or reject suspicious ones.</p>
+</div>
+<div class="toolbar"><button onclick="window.location.href='tnp-dashboard.html'">← Back to Dashboard</button></div>
+<div id="tnpCertificateList" class="grid"><div class="empty">Loading...</div></div>
+</div></main>
+<script src="js/app.js"></script>
+</body>
+</html>

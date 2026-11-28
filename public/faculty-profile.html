@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Profile | GHR Intern-Track</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background:#f8fafc; }
+        .faculty-page { min-height:100vh; padding:40px 20px 60px; }
+        .faculty-container { max-width:850px; margin:auto; background:#fff; border:1px solid #e2e8f0;
+            border-radius:16px; padding:35px; box-shadow:0 10px 30px rgba(15,23,42,.06); }
+        .faculty-header { margin-bottom:28px; }
+        .faculty-header h1 { margin:0 0 8px; color:#0f172a; }
+        .faculty-header p { color:#64748b; margin:0; }
+        .faculty-form { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+        .faculty-form .full { grid-column:1/-1; }
+        .faculty-form label { display:block; margin-bottom:7px; font-weight:700; color:#334155; }
+        .faculty-form input, .faculty-form select { width:100%; padding:12px 13px; border:1px solid #cbd5e1;
+            border-radius:8px; box-sizing:border-box; font-size:15px; }
+        .faculty-actions { grid-column:1/-1; display:flex; gap:12px; margin-top:8px; }
+        .faculty-actions button { border:0; padding:12px 20px; border-radius:8px; cursor:pointer; font-weight:700; }
+        .primary { background:#2563eb; color:#fff; }
+        .secondary { background:#eef2ff; color:#2563eb; }
+        .status { margin-top:20px; padding:14px; border-radius:8px; background:#eff6ff; color:#1e40af; display:none; }
+        @media(max-width:650px){ .faculty-form{grid-template-columns:1fr;} .faculty-form .full,.faculty-actions{grid-column:auto;} .faculty-actions{flex-direction:column;} }
+    </style>
+</head>
+<body>
+    <main class="faculty-page">
+        <div class="faculty-container">
+            <div class="faculty-header">
+                <p class="section-label">FACULTY PORTAL</p>
+                <h1>Faculty Profile</h1>
+                <p>Complete your faculty information before tracking assigned internships.</p>
+            </div>
+
+            <form id="facultyProfileForm" class="faculty-form">
+                <div>
+                    <label for="facultyFullName">Full Name *</label>
+                    <input id="facultyFullName" required>
+                </div>
+                <div>
+                    <label for="employeeId">Employee ID *</label>
+                    <input id="employeeId" required>
+                </div>
+                <div>
+                    <label for="facultyDepartment">Department *</label>
+                    <input id="facultyDepartment" required>
+                </div>
+                <div>
+                    <label for="designation">Designation</label>
+                    <input id="designation" placeholder="Example: Assistant Professor">
+                </div>
+                <div>
+                    <label for="facultyMobile">Mobile *</label>
+                    <input id="facultyMobile" type="tel" required>
+                </div>
+                <div class="full">
+                    <label for="facultyEmail">Login Email</label>
+                    <input id="facultyEmail" disabled>
+                </div>
+                <div class="faculty-actions">
+                    <button class="primary" type="submit">Save Profile</button>
+                    <button class="secondary" type="button" onclick="window.location.href='faculty-dashboard.html'">Go to Dashboard</button>
+                </div>
+            </form>
+            <div id="facultyProfileStatus" class="status"></div>
+        </div>
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>
